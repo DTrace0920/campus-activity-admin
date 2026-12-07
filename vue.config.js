@@ -36,6 +36,9 @@ module.exports = {
       warnings: false,
       errors: true
     },
+    // 项目使用 hash 路由，无需 historyApiFallback；
+    // 关闭后可避免 GET 接口请求被 SPA fallback 拦截（便于 Postman/curl 直接调用 mock 接口）
+    historyApiFallback: false,
     before: require('./mock/mock-server.js')
   },
   configureWebpack: {
@@ -49,6 +52,19 @@ module.exports = {
     }
   },
   chainWebpack(config) {
+    // squire-rte 等 npm 包以 .mjs（ES Module + 现代语法）发布，
+    // webpack 4 解析器不支持可选链等语法，使用 babel-loader 先转译为低版本语法
+    config.module
+      .rule('mjs')
+      .test(/\.mjs$/)
+      .exclude.add(/node_modules\/(?!squire-rte)/)
+      .end()
+      .use('babel-loader')
+      .loader('babel-loader')
+      .options({
+        presets: [[require.resolve('@babel/preset-env'), { modules: false, targets: { ie: '11' } }]]
+      })
+      .end()
     // it can improve the speed of the first screen, it is recommended to turn on preload
     // it can improve the speed of the first screen, it is recommended to turn on preload
     config.plugin('preload').tap(() => [

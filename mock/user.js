@@ -29,11 +29,11 @@ module.exports = [
     url: '/vue-element-admin/user/login',
     type: 'post',
     response: config => {
-      const { username } = config.body
+      const { username, password } = config.body
       const token = tokens[username]
 
-      // mock error
-      if (!token) {
+      // mock error：用户名不存在或密码错误（实训：校验登录失败场景）
+      if (!token || password !== '111111') {
         return {
           code: 60204,
           message: 'Account and password are incorrect.'

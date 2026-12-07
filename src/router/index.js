@@ -130,6 +130,30 @@ export const constantRoutes = [
  */
 export const asyncRoutes = [
   {
+    path: '/system',
+    component: Layout,
+    redirect: '/system/user',
+    alwaysShow: true,
+    name: 'System',
+    meta: {
+      title: '系统管理',
+      icon: 'lock',
+      roles: ['admin', 'editor']
+    },
+    children: [
+      {
+        path: 'user',
+        component: () => import('@/views/system/user'),
+        name: 'UserManagement',
+        meta: {
+          title: '用户管理',
+          icon: 'peoples',
+          roles: ['admin', 'editor']
+        }
+      }
+    ]
+  },
+  {
     path: '/permission',
     component: Layout,
     redirect: '/permission/page',
